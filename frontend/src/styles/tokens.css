@@ -1,0 +1,88 @@
+:root {
+  --bg-canvas: #f7f7f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f0f0ec;
+  --bg-muted: #e7e7e2;
+
+  --text-primary: #141414;
+  --text-secondary: #4b4b4b;
+  --text-muted: #73736d;
+
+  --border-default: #dcdcd6;
+  --border-strong: #bdbdb5;
+  --border-focus: #18181b;
+
+  --accent-bg: #18181b;
+  --accent-bg-hover: #2d2d32;
+  --accent-text: #ffffff;
+
+  --status-success-bg: #eef5f0;
+  --status-success-border: #c5dec9;
+  --status-success-text: #1f5132;
+
+  --status-warning-bg: #faf4e6;
+  --status-warning-border: #e5d1a1;
+  --status-warning-text: #7a5200;
+
+  --status-danger-bg: #faeeee;
+  --status-danger-border: #e6c1c1;
+  --status-danger-text: #8f1d1d;
+
+  --status-neutral-bg: #f0f0ec;
+  --status-neutral-border: #d4d4cc;
+  --status-neutral-text: #4b4b4b;
+
+  --highlight-bg: #f6e7b2;
+  --highlight-border: #c9a227;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --shadow-sm: 0 1px 2px rgba(20, 20, 20, 0.05);
+  --shadow-modal: 0 12px 32px rgba(20, 20, 20, 0.14);
+
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+code,
+pre,
+.mono {
+  font-family: var(--font-mono);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

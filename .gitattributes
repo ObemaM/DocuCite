@@ -1,0 +1,2 @@
+tests/corpus/files/** -text
+tests/corpus/*.json -text

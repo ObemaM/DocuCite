@@ -1,0 +1,1607 @@
+{
+  "departments": [
+    "Центральный офис",
+    "Северный филиал",
+    "Южный филиал"
+  ],
+  "software_versions": [
+    "2.0",
+    "2.1",
+    "3.0"
+  ],
+  "collections": [
+    "Заявки",
+    "Доступ",
+    "Оборудование и резерв"
+  ],
+  "document_count": 36,
+  "documents": [
+    {
+      "rev_key": "I-1_r1",
+      "collection": "Заявки",
+      "source_code": "И-1",
+      "source_name": "И-1 Инструкция по повторной отправке заявок",
+      "number": "1",
+      "format": "pdf",
+      "valid_from": "2027-01-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-01-01T00:00:00+05:00",
+      "filename": "I-1_r1.pdf",
+      "rel_path": "files/I-1_r1.pdf",
+      "sha256": "fe0b5f69eb7218c8921e07e5cdc5d24411c966889dc37f10e1415e9e8161967c",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        }
+      ],
+      "headings": [
+        "1. Назначение и условия применения",
+        "2. Порядок повторной отправки из меню",
+        "2.1. Параметры повторной отправки"
+      ]
+    },
+    {
+      "rev_key": "D-1_r1",
+      "collection": "Заявки",
+      "source_code": "Д-1",
+      "source_name": "Д-1 Памятка по фиксации номера при повторе заявки",
+      "number": "1",
+      "format": "docx",
+      "valid_from": "2027-02-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-02-01T00:00:00+05:00",
+      "filename": "D-1_r1.docx",
+      "rel_path": "files/D-1_r1.docx",
+      "sha256": "1138f038d0fd459b2a3b3bdd6149ce047377ad18db2158c105aa7df9fb0b071e",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        }
+      ],
+      "headings": [
+        "1. Дополнение к порядку повторной отправки",
+        "2. Проверка фиксации номера"
+      ]
+    },
+    {
+      "rev_key": "O-1_r1",
+      "collection": "Заявки",
+      "source_code": "О-1",
+      "source_name": "О-1 Приказ об ограничении повторной отправки в Северном филиале",
+      "number": "1",
+      "format": "md",
+      "valid_from": "2027-02-10",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-02-10T00:00:00+05:00",
+      "filename": "O-1_r1.md",
+      "rel_path": "files/O-1_r1.md",
+      "sha256": "7115a78052a2877f23aaac35918a62cef0342eee3b061df8bd0c62b78f15d8c2",
+      "scopes": [
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        }
+      ],
+      "headings": [
+        "1. Ограничение для Северного филиала",
+        "2. Процедура согласования"
+      ]
+    },
+    {
+      "rev_key": "I-1_r2",
+      "collection": "Заявки",
+      "source_code": "И-1",
+      "source_name": "И-1 Инструкция по повторной отправке заявок",
+      "number": "2",
+      "format": "txt",
+      "valid_from": "2027-03-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-03-01T00:00:00+05:00",
+      "filename": "I-1_r2.txt",
+      "rel_path": "files/I-1_r2.txt",
+      "sha256": "931d7725832c44364b7dc5d852e24a49e18d82536cc7cf85679da7cd5fee612f",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Отмена прежнего порядка и переход на очередь",
+        "2. Правила работы с очередью повторов"
+      ]
+    },
+    {
+      "rev_key": "I-2_r1",
+      "collection": "Заявки",
+      "source_code": "И-2",
+      "source_name": "И-2 Регламент сроков SLA и приоритетов заявок",
+      "number": "1",
+      "format": "pdf",
+      "valid_from": "2027-01-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-01-01T00:00:00+05:00",
+      "filename": "I-2_r1.pdf",
+      "rel_path": "files/I-2_r1.pdf",
+      "sha256": "8770f7ff66f00ee14b669fb610057be9fb661296a7f81ad31d99842c06530919",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Классификация приоритетов обращений",
+        "2. Нормативы времени SLA",
+        "3. Правила паузы таймера SLA"
+      ]
+    },
+    {
+      "rev_key": "D-2_r1",
+      "collection": "Заявки",
+      "source_code": "Д-2",
+      "source_name": "Д-2 Дополнение по обработке ночных заявок P1",
+      "number": "1",
+      "format": "docx",
+      "valid_from": "2027-01-15",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-01-15T00:00:00+05:00",
+      "filename": "D-2_r1.docx",
+      "rel_path": "files/D-2_r1.docx",
+      "sha256": "b6b5e0b9ceeae14c03f4447107c3448f5c897c756e5c7ebdc15cd4f55cb9e219",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Дополнительное требование для ночных смен",
+        "2. Фиксация оповещения"
+      ]
+    },
+    {
+      "rev_key": "I-3_r1",
+      "collection": "Заявки",
+      "source_code": "И-3",
+      "source_name": "И-3 Инструкция по прикреплению файлов к заявке",
+      "number": "1",
+      "format": "md",
+      "valid_from": "2027-01-01",
+      "valid_to": "2027-06-01",
+      "status": "published",
+      "effective_at": "2027-01-01T00:00:00+05:00",
+      "filename": "I-3_r1.md",
+      "rel_path": "files/I-3_r1.md",
+      "sha256": "3a9b39d8be36c2fddc5f8e6782e96f5b3f0571719bfbc584d83fcc1d95c20ecf",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        }
+      ],
+      "headings": [
+        "1. Допустимые форматы вложений",
+        "2. Архивы журналов"
+      ]
+    },
+    {
+      "rev_key": "I-3_r2",
+      "collection": "Заявки",
+      "source_code": "И-3",
+      "source_name": "И-3 Инструкция по прикреплению файлов к заявке",
+      "number": "2",
+      "format": "txt",
+      "valid_from": "2027-06-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-06-01T00:00:00+05:00",
+      "filename": "I-3_r2.txt",
+      "rel_path": "files/I-3_r2.txt",
+      "sha256": "55252d87c56869bdb04417ee02a806e82a31a0d2d70ff05304fc658d4dc46d9c",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Обновленные лимиты вложений",
+        "2. Проверка вложений"
+      ]
+    },
+    {
+      "rev_key": "O-2_r1",
+      "collection": "Заявки",
+      "source_code": "О-2",
+      "source_name": "О-2 Ограничение размера вложений в Южном филиале",
+      "number": "1",
+      "format": "pdf",
+      "valid_from": "2027-02-01",
+      "valid_to": "2027-06-01",
+      "status": "published",
+      "effective_at": "2027-02-01T00:00:00+05:00",
+      "filename": "O-2_r1.pdf",
+      "rel_path": "files/O-2_r1.pdf",
+      "sha256": "c1304ce3d0370f736f7483f783fd916949c54fca06287a6d7851e9522125d748",
+      "scopes": [
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        }
+      ],
+      "headings": [
+        "1. Временное ограничение канала связи"
+      ]
+    },
+    {
+      "rev_key": "I-4_r1",
+      "collection": "Заявки",
+      "source_code": "И-4",
+      "source_name": "И-4 Порядок эскалации заявок на вторую линию",
+      "number": "1",
+      "format": "docx",
+      "valid_from": "2027-01-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-01-01T00:00:00+05:00",
+      "filename": "I-4_r1.docx",
+      "rel_path": "files/I-4_r1.docx",
+      "sha256": "0235712c4e1be0ce07535ebb56a68d3ca8f23a4b075ab6ed0fd112a48439a457",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Основания для эскалации",
+        "2. Обязательный пакет диагностики"
+      ]
+    },
+    {
+      "rev_key": "O-3_r1",
+      "collection": "Заявки",
+      "source_code": "О-3",
+      "source_name": "О-3 Приказ о минимальном сроке ожидания перед закрытием заявок",
+      "number": "1",
+      "format": "md",
+      "valid_from": "2027-02-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-02-01T00:00:00+05:00",
+      "filename": "O-3_r1.md",
+      "rel_path": "files/O-3_r1.md",
+      "sha256": "6bcde821a08fa26504a3a41aa83f72879dd4b64510911d8ec6dc7cb1dfd44f8b",
+      "scopes": [
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Запрет раннего автозакрытия"
+      ]
+    },
+    {
+      "rev_key": "P-1_r1",
+      "collection": "Заявки",
+      "source_code": "П-1",
+      "source_name": "П-1 Правило ускоренного закрытия заявок Южного филиала",
+      "number": "1",
+      "format": "txt",
+      "valid_from": "2027-02-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-02-01T00:00:00+05:00",
+      "filename": "P-1_r1.txt",
+      "rel_path": "files/P-1_r1.txt",
+      "sha256": "90e30eeb2db36572092d86a082778cc4f72b5f756f8eb53d829c9b2267290c0d",
+      "scopes": [
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Обязательное ускоренное закрытие"
+      ]
+    },
+    {
+      "rev_key": "A-1_r1",
+      "collection": "Доступ",
+      "source_code": "А-1",
+      "source_name": "А-1 Регламент сброса паролей учетных записей",
+      "number": "1",
+      "format": "pdf",
+      "valid_from": "2027-01-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-01-01T00:00:00+05:00",
+      "filename": "A-1_r1.pdf",
+      "rel_path": "files/A-1_r1.pdf",
+      "sha256": "2e80ff55c8c1a2a849a9c2fa4c104a99c50e8d7245089f6382eb510db6d8ff1e",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Проверка личности перед сбросом пароля",
+        "2. Требования к временному паролю"
+      ]
+    },
+    {
+      "rev_key": "D-3_r1",
+      "collection": "Доступ",
+      "source_code": "Д-3",
+      "source_name": "Д-3 Дополнение по двухфакторной проверке сброса пароля",
+      "number": "1",
+      "format": "docx",
+      "valid_from": "2027-02-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-02-01T00:00:00+05:00",
+      "filename": "D-3_r1.docx",
+      "rel_path": "files/D-3_r1.docx",
+      "sha256": "56d7f476a41340bb85a5ef29426a3d70642fc45f7e38b8adfd29a5523abd6443",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Обязательная проверка аппаратного токена"
+      ]
+    },
+    {
+      "rev_key": "O-4_r1",
+      "collection": "Доступ",
+      "source_code": "О-4",
+      "source_name": "О-4 Ограничение удаленного сброса пароля для привилегированных ролей",
+      "number": "1",
+      "format": "md",
+      "valid_from": "2027-02-15",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-02-15T00:00:00+05:00",
+      "filename": "O-4_r1.md",
+      "rel_path": "files/O-4_r1.md",
+      "sha256": "2dcdece45cf0aa14e4d6a302178f5c990d6a50cf85ea01bf10dfa8582abbed74",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Запрет дистанционного сброса для администраторов"
+      ]
+    },
+    {
+      "rev_key": "A-2_r1",
+      "collection": "Доступ",
+      "source_code": "А-2",
+      "source_name": "А-2 Инструкция по подключению удаленного VPN",
+      "number": "1",
+      "format": "txt",
+      "valid_from": "2027-01-01",
+      "valid_to": "2027-04-01",
+      "status": "archived",
+      "effective_at": "2027-04-01T00:00:00+05:00",
+      "filename": "A-2_r1.txt",
+      "rel_path": "files/A-2_r1.txt",
+      "sha256": "3274ed29f1d4733a690f9406c299c336a27ce55631f446658556b8e3073684d2",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        }
+      ],
+      "headings": [
+        "1. Подключение через шлюз VPN версии 1"
+      ]
+    },
+    {
+      "rev_key": "A-2_r2",
+      "collection": "Доступ",
+      "source_code": "А-2",
+      "source_name": "А-2 Инструкция по подключению удаленного VPN",
+      "number": "2",
+      "format": "pdf",
+      "valid_from": "2027-04-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-04-01T00:00:00+05:00",
+      "filename": "A-2_r2.pdf",
+      "rel_path": "files/A-2_r2.pdf",
+      "sha256": "0e8d35ef8ec5a919aa0d81b3218ad50ef9a8c2aacfe32a4b25e18476267fe2c8",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Переход на шлюз WireGuard",
+        "2. Параметры подключения по подразделениям"
+      ]
+    },
+    {
+      "rev_key": "A-3_r1",
+      "collection": "Доступ",
+      "source_code": "А-3",
+      "source_name": "А-3 Порядок выдачи временных прав редактора базы знаний",
+      "number": "1",
+      "format": "docx",
+      "valid_from": "2027-01-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-01-01T00:00:00+05:00",
+      "filename": "A-3_r1.docx",
+      "rel_path": "files/A-3_r1.docx",
+      "sha256": "eaa310e8a74f2881c53c732c7e70c6a2eba7beaea48a8ba19a535c28ebb2f715",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Срок и согласование временной роли",
+        "2. Контроль отзыва прав"
+      ]
+    },
+    {
+      "rev_key": "D-4_r1",
+      "collection": "Доступ",
+      "source_code": "Д-4",
+      "source_name": "Д-4 Дополнение о журнале проверки временных прав",
+      "number": "1",
+      "format": "md",
+      "valid_from": "2027-02-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-02-01T00:00:00+05:00",
+      "filename": "D-4_r1.md",
+      "rel_path": "files/D-4_r1.md",
+      "sha256": "78b20ca3410c046a686c0b0fe263a070bbfb6014eaf9671a09578dcfd45827c7",
+      "scopes": [
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Обязательная отметка в реестре филиала"
+      ]
+    },
+    {
+      "rev_key": "A-4_r1",
+      "collection": "Доступ",
+      "source_code": "А-4",
+      "source_name": "А-4 Настройка единого входа SSO в клиенте заявок",
+      "number": "1",
+      "format": "txt",
+      "valid_from": "2027-01-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-01-01T00:00:00+05:00",
+      "filename": "A-4_r1.txt",
+      "rel_path": "files/A-4_r1.txt",
+      "sha256": "cdfc9338dfb377f5a159626321391e02df7e79a2e659397d3fe62222ae83f43d",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Включение Kerberos и OIDC в версии 3.0",
+        "2. Поведение при недоступности сервера SSO"
+      ]
+    },
+    {
+      "rev_key": "A-5_r1",
+      "collection": "Доступ",
+      "source_code": "А-5",
+      "source_name": "А-5 Инструкция по блокировке учетной записи при увольнении",
+      "number": "1",
+      "format": "pdf",
+      "valid_from": "2027-01-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-01-01T00:00:00+05:00",
+      "filename": "A-5_r1.pdf",
+      "rel_path": "files/A-5_r1.pdf",
+      "sha256": "9c4dab14e3fd27fe39b73e8205ba7072226db94bbed572c8e8d3cf3824ff45ba",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Сроки отключения учетной записи"
+      ]
+    },
+    {
+      "rev_key": "A-6_r1",
+      "collection": "Доступ",
+      "source_code": "А-6",
+      "source_name": "А-6 Плановый переход на биометрические ключи входа",
+      "number": "1",
+      "format": "docx",
+      "valid_from": "2027-09-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-09-01T00:00:00+05:00",
+      "filename": "A-6_r1.docx",
+      "rel_path": "files/A-6_r1.docx",
+      "sha256": "e2c9929cf7a671856eafb3a1ba8421f99e2c906d7956cda7487058e1f5266bd0",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Будущий регламент входа с сентября 2027 года"
+      ]
+    },
+    {
+      "rev_key": "O-5_r1",
+      "collection": "Доступ",
+      "source_code": "О-5",
+      "source_name": "О-5 Приказ о времени блокировки экрана рабочей станции",
+      "number": "1",
+      "format": "md",
+      "valid_from": "2027-02-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-02-01T00:00:00+05:00",
+      "filename": "O-5_r1.md",
+      "rel_path": "files/O-5_r1.md",
+      "sha256": "489e61c8db48b52d4d2036654e06378edaeb415bee0ba57a3ac29a3e5b8f36a6",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        }
+      ],
+      "headings": [
+        "1. Жесткий тайм-аут блокировки"
+      ]
+    },
+    {
+      "rev_key": "P-2_r1",
+      "collection": "Доступ",
+      "source_code": "П-2",
+      "source_name": "П-2 Правило непрерывного отображения дашборда дежурной смены",
+      "number": "1",
+      "format": "txt",
+      "valid_from": "2027-02-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-02-01T00:00:00+05:00",
+      "filename": "P-2_r1.txt",
+      "rel_path": "files/P-2_r1.txt",
+      "sha256": "d3d0c347f226c16ebbfc2d596d79b08f6717f5df920afcfcddc45432cde50615",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        }
+      ],
+      "headings": [
+        "1. Запрет автоматической блокировки экрана"
+      ]
+    },
+    {
+      "rev_key": "R-1_r1",
+      "collection": "Оборудование и резерв",
+      "source_code": "Р-1",
+      "source_name": "Р-1 Регламент резервного копирования рабочих станций",
+      "number": "1",
+      "format": "pdf",
+      "valid_from": "2027-01-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-01-01T00:00:00+05:00",
+      "filename": "R-1_r1.pdf",
+      "rel_path": "files/R-1_r1.pdf",
+      "sha256": "bab570bf472710ccd1cd8d131e20ac917036611192b9bb9fa44600c9ef5c8887",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Расписание и глубина хранения копий",
+        "2. Проверка целостности архива"
+      ]
+    },
+    {
+      "rev_key": "D-5_r1",
+      "collection": "Оборудование и резерв",
+      "source_code": "Д-5",
+      "source_name": "Д-5 Дополнение о шифровании резервных копий филиалов",
+      "number": "1",
+      "format": "docx",
+      "valid_from": "2027-02-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-02-01T00:00:00+05:00",
+      "filename": "D-5_r1.docx",
+      "rel_path": "files/D-5_r1.docx",
+      "sha256": "5e1ce216cf1c7d1de29ce16cbd34e2a60580d296c408f1d54b4215c5af728c6d",
+      "scopes": [
+        {
+          "department": "Северный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Обязательное шифрование образов в филиалах"
+      ]
+    },
+    {
+      "rev_key": "O-6_r1",
+      "collection": "Оборудование и резерв",
+      "source_code": "О-6",
+      "source_name": "О-6 Ограничение запуска ручного бэкапа в рабочие часы",
+      "number": "1",
+      "format": "md",
+      "valid_from": "2027-02-05",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-02-05T00:00:00+05:00",
+      "filename": "O-6_r1.md",
+      "rel_path": "files/O-6_r1.md",
+      "sha256": "6341c08d5bb4e53489ebc63dc5ff58c8735ca974431c34f5a944e41247388b11",
+      "scopes": [
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Запрет полного копирования днем"
+      ]
+    },
+    {
+      "rev_key": "R-2_r1",
+      "collection": "Оборудование и резерв",
+      "source_code": "Р-2",
+      "source_name": "Р-2 Инструкция по замене неисправного картриджа и принтера",
+      "number": "1",
+      "format": "txt",
+      "valid_from": "2027-01-01",
+      "valid_to": "2027-05-01",
+      "status": "published",
+      "effective_at": "2027-01-01T00:00:00+05:00",
+      "filename": "R-2_r1.txt",
+      "rel_path": "files/R-2_r1.txt",
+      "sha256": "18328a7eaaabc5956cef6585e3ac13dc6f5180e9d31047afc5a1c6e9f2a95f8d",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Диагностика сетевого принтера"
+      ]
+    },
+    {
+      "rev_key": "R-2_r2",
+      "collection": "Оборудование и резерв",
+      "source_code": "Р-2",
+      "source_name": "Р-2 Инструкция по замене неисправного картриджа и принтера",
+      "number": "2",
+      "format": "pdf",
+      "valid_from": "2027-05-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-05-01T00:00:00+05:00",
+      "filename": "R-2_r2.pdf",
+      "rel_path": "files/R-2_r2.pdf",
+      "sha256": "cba843255e5a6a8229902a5472ed1e9fefa96b631c1de17c89d2117e6fdbf3be",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Новый порядок замены печатающей техники"
+      ]
+    },
+    {
+      "rev_key": "R-3_r1",
+      "collection": "Оборудование и резерв",
+      "source_code": "Р-3",
+      "source_name": "Р-3 Инструкция по работе клиента заявок в автономном режиме",
+      "number": "1",
+      "format": "docx",
+      "valid_from": "2027-01-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-01-01T00:00:00+05:00",
+      "filename": "R-3_r1.docx",
+      "rel_path": "files/R-3_r1.docx",
+      "sha256": "2b060dd23ee4969936a8246bfaf52f4783eaac9ef2f7319f1e0d9f0a428ca819",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Локальный кэш при обрыве канала",
+        "2. Ограничения автономного буфера"
+      ]
+    },
+    {
+      "rev_key": "R-4_r1",
+      "collection": "Оборудование и резерв",
+      "source_code": "Р-4",
+      "source_name": "Р-4 Регламент обновления локального клиента заявок",
+      "number": "1",
+      "format": "md",
+      "valid_from": "2027-01-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-01-01T00:00:00+05:00",
+      "filename": "R-4_r1.md",
+      "rel_path": "files/R-4_r1.md",
+      "sha256": "5b774478732e12e7942b9ea1bc586e75e1aaa27c781303cb016c9b5e8354541a",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Окно установки обновлений",
+        "2. Откат неудачного обновления"
+      ]
+    },
+    {
+      "rev_key": "D-6_r1",
+      "collection": "Оборудование и резерв",
+      "source_code": "Д-6",
+      "source_name": "Д-6 Дополнение по проверке сертификата подписи установщика",
+      "number": "1",
+      "format": "txt",
+      "valid_from": "2027-02-10",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-02-10T00:00:00+05:00",
+      "filename": "D-6_r1.txt",
+      "rel_path": "files/D-6_r1.txt",
+      "sha256": "73c92ecb50ad2f2e7d50265f03e0bd596df98cbeceaed481de6a23b6186ac753",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.0"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "2.1"
+        },
+        {
+          "department": "Южный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Проверка цифровой подписи пакета"
+      ]
+    },
+    {
+      "rev_key": "R-5_r1",
+      "collection": "Оборудование и резерв",
+      "source_code": "Р-5",
+      "source_name": "Р-5 Мониторинг локального сервера инференса и GPU",
+      "number": "1",
+      "format": "pdf",
+      "valid_from": "2027-01-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-01-01T00:00:00+05:00",
+      "filename": "R-5_r1.pdf",
+      "rel_path": "files/R-5_r1.pdf",
+      "sha256": "a1c205af2f94eea48e812c9c6e76e2c1e7acc42d68312a52e905e513a2292b0f",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Пороги предупреждения и аварии",
+        "2. Регламент перезапуска службы"
+      ]
+    },
+    {
+      "rev_key": "R-6_r1",
+      "collection": "Оборудование и резерв",
+      "source_code": "Р-6",
+      "source_name": "Р-6 Регламент выдачи подменных ноутбуков (общие положения)",
+      "number": "1",
+      "format": "docx",
+      "valid_from": "2027-01-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-01-01T00:00:00+05:00",
+      "filename": "R-6_r1.docx",
+      "rel_path": "files/R-6_r1.docx",
+      "sha256": "3eb363d1d05cd2f203f324c7f9b430ad48cc4a46005a22b80d423774cdd9a50f",
+      "scopes": [
+        {
+          "department": "Центральный офис",
+          "software_version": "2.0"
+        }
+      ],
+      "headings": [
+        "1. Общий принцип выдачи"
+      ]
+    },
+    {
+      "rev_key": "O-7_r1",
+      "collection": "Оборудование и резерв",
+      "source_code": "О-7",
+      "source_name": "О-7 Приказ о запрете подключения USB-накопителей в Северном филиале",
+      "number": "1",
+      "format": "md",
+      "valid_from": "2027-02-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-02-01T00:00:00+05:00",
+      "filename": "O-7_r1.md",
+      "rel_path": "files/O-7_r1.md",
+      "sha256": "e2c5be3c69ecfdfe029a87b22838fe40b2b246da16258bc6123ad9ee1c151c6c",
+      "scopes": [
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Полный запрет съемных USB-носителей"
+      ]
+    },
+    {
+      "rev_key": "P-3_r1",
+      "collection": "Оборудование и резерв",
+      "source_code": "П-3",
+      "source_name": "П-3 Правило переноса журналов на служебных USB-носителях",
+      "number": "1",
+      "format": "txt",
+      "valid_from": "2027-02-01",
+      "valid_to": null,
+      "status": "published",
+      "effective_at": "2027-02-01T00:00:00+05:00",
+      "filename": "P-3_r1.txt",
+      "rel_path": "files/P-3_r1.txt",
+      "sha256": "cf281fc744aaedc81218edc45e7fa5449e2b0458b93867cc01673269df01bc77",
+      "scopes": [
+        {
+          "department": "Северный филиал",
+          "software_version": "3.0"
+        }
+      ],
+      "headings": [
+        "1. Обязательный перенос журналов на USB"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from_rev_key": "D-1_r1",
+      "to_rev_key": "I-1_r1",
+      "kind": "supplements"
+    },
+    {
+      "from_rev_key": "O-1_r1",
+      "to_rev_key": "I-1_r1",
+      "kind": "restricts"
+    },
+    {
+      "from_rev_key": "I-1_r2",
+      "to_rev_key": "I-1_r1",
+      "kind": "supersedes"
+    },
+    {
+      "from_rev_key": "D-2_r1",
+      "to_rev_key": "I-2_r1",
+      "kind": "supplements"
+    },
+    {
+      "from_rev_key": "I-3_r2",
+      "to_rev_key": "I-3_r1",
+      "kind": "supersedes"
+    },
+    {
+      "from_rev_key": "O-2_r1",
+      "to_rev_key": "I-3_r1",
+      "kind": "restricts"
+    },
+    {
+      "from_rev_key": "D-3_r1",
+      "to_rev_key": "A-1_r1",
+      "kind": "supplements"
+    },
+    {
+      "from_rev_key": "O-4_r1",
+      "to_rev_key": "A-1_r1",
+      "kind": "restricts"
+    },
+    {
+      "from_rev_key": "A-2_r2",
+      "to_rev_key": "A-2_r1",
+      "kind": "supersedes"
+    },
+    {
+      "from_rev_key": "D-4_r1",
+      "to_rev_key": "A-3_r1",
+      "kind": "supplements"
+    },
+    {
+      "from_rev_key": "D-5_r1",
+      "to_rev_key": "R-1_r1",
+      "kind": "supplements"
+    },
+    {
+      "from_rev_key": "O-6_r1",
+      "to_rev_key": "R-1_r1",
+      "kind": "restricts"
+    },
+    {
+      "from_rev_key": "R-2_r2",
+      "to_rev_key": "R-2_r1",
+      "kind": "supersedes"
+    },
+    {
+      "from_rev_key": "D-6_r1",
+      "to_rev_key": "R-4_r1",
+      "kind": "supplements"
+    }
+  ]
+}

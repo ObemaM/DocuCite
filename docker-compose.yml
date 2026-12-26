@@ -1,0 +1,69 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-docucite}
+      POSTGRES_USER: ${POSTGRES_USER:-docucite}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-docucite_dev_pass}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-docucite} -d ${POSTGRES_DB:-docucite}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-docucite}:${POSTGRES_PASSWORD:-docucite_dev_pass}@db:5432/${POSTGRES_DB:-docucite}
+      LM_STUDIO_BASE_URL: ${LM_STUDIO_URL_DOCKER:-http://host.docker.internal:18080/v1}
+      LM_STUDIO_TIMEOUT_SEC: ${LM_STUDIO_TIMEOUT_SEC:-60}
+      DEFAULT_GENERATION_MODEL: ${DEFAULT_GENERATION_MODEL:-qwen3.8-9b-distill-uncensored-heretic}
+      DEFAULT_EMBEDDING_MODEL: ${DEFAULT_EMBEDDING_MODEL:-text-embedding-qwen3-embedding-0.6b}
+      ALT_EMBEDDING_MODEL: ${ALT_EMBEDDING_MODEL:-text-embedding-nomic-embed-text-v1.5}
+      ENABLE_CPU_RERANKER: ${ENABLE_CPU_RERANKER:-true}
+      MAX_OUTPUT_TOKENS: ${MAX_OUTPUT_TOKENS:-256}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-8}
+      APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Yekaterinburg}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@docucite.local}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-AdminPass2026!}
+      SEED_EDITOR_EMAIL: ${SEED_EDITOR_EMAIL:-editor@docucite.local}
+      SEED_EDITOR_PASSWORD: ${SEED_EDITOR_PASSWORD:-EditorPass2026!}
+      SEED_EMPLOYEE_EMAIL: ${SEED_EMPLOYEE_EMAIL:-employee@docucite.local}
+      SEED_EMPLOYEE_PASSWORD: ${SEED_EMPLOYEE_PASSWORD:-EmployeePass2026!}
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/v1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:${BACKEND_PORT:-8000}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-5173}:80"
+
+volumes:
+  pgdata:

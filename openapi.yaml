@@ -1,0 +1,3846 @@
+openapi: 3.1.0
+info:
+  title: DocuCite RAG
+  version: 1.0.0
+  description: Контракт Фазы 3. x-roles перечисляет допустимые роли. Сервер дополнительно проверяет назначения,
+    владельца и область. Смещения в символах Unicode от нуля, конец исключён. Время RFC 3339 со смещением.
+security:
+- SessionToken: []
+servers:
+  - url: /api/v1
+    description: Локальный сервер API
+paths:
+  /auth/login:
+    post:
+      operationId: login
+      summary: Вход
+      responses:
+        '200':
+          description: Вход
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles: []
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Credentials'
+  /auth/me:
+    get:
+      operationId: me
+      summary: Текущая учётная запись
+      responses:
+        '200':
+          description: Текущая учётная запись
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - employee
+      - editor
+      - admin
+  /auth/logout:
+    post:
+      operationId: logout
+      summary: Отозвать текущий сеанс
+      responses:
+        '204':
+          description: Отозвать текущий сеанс
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - employee
+      - editor
+      - admin
+  /health:
+    get:
+      operationId: health
+      summary: Доступность локальных служб
+      responses:
+        '200':
+          description: Доступность локальных служб
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles: []
+      security: []
+  /models:
+    get:
+      operationId: models
+      summary: Модели LM Studio и результат проверки доступности
+      responses:
+        '200':
+          description: Модели LM Studio и результат проверки доступности
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Model'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+  /users:
+    get:
+      operationId: listUser
+      summary: Список записей для выбора пользователя
+      responses:
+        '200':
+          description: Список записей для выбора пользователя
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      description: При наличии истории только отключение. Отсутствие password при изменении сохраняет хеш.
+    post:
+      operationId: createUser
+      summary: Создание пользователя
+      responses:
+        '201':
+          description: Создание пользователя
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      description: При наличии истории только отключение. Отсутствие password при изменении сохраняет хеш.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreate'
+  /users/{id}:
+    get:
+      operationId: getUser
+      summary: Карточка пользователя
+      responses:
+        '200':
+          description: Карточка пользователя
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      description: При наличии истории только отключение. Отсутствие password при изменении сохраняет хеш.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+    put:
+      operationId: updateUser
+      summary: Изменение пользователя
+      responses:
+        '200':
+          description: Изменение пользователя
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      description: При наличии истории только отключение. Отсутствие password при изменении сохраняет хеш.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserEdit'
+    delete:
+      operationId: deleteUser
+      summary: Удаление пользователя
+      responses:
+        '204':
+          description: Удаление пользователя
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      description: При наличии истории только отключение. Отсутствие password при изменении сохраняет хеш.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+  /departments:
+    get:
+      operationId: listDepartment
+      summary: Список записей для выбора подразделения
+      responses:
+        '200':
+          description: Список записей для выбора подразделения
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Named'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - employee
+      - editor
+      - admin
+      description: Сотруднику доступно своё подразделение.
+    post:
+      operationId: createDepartment
+      summary: Создание подразделения
+      responses:
+        '201':
+          description: Создание подразделения
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Named'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      description: Сотруднику доступно своё подразделение.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NamedInput'
+  /departments/{id}:
+    get:
+      operationId: getDepartment
+      summary: Карточка подразделения
+      responses:
+        '200':
+          description: Карточка подразделения
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Named'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - employee
+      - editor
+      - admin
+      description: Сотруднику доступно своё подразделение.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+    put:
+      operationId: updateDepartment
+      summary: Изменение подразделения
+      responses:
+        '200':
+          description: Изменение подразделения
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Named'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      description: Сотруднику доступно своё подразделение.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NamedInput'
+    delete:
+      operationId: deleteDepartment
+      summary: Удаление подразделения
+      responses:
+        '204':
+          description: Удаление подразделения
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      description: Сотруднику доступно своё подразделение.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+  /software-versions:
+    get:
+      operationId: listVersion
+      summary: Список записей для выбора версии ПО
+      responses:
+        '200':
+          description: Список записей для выбора версии ПО
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Named'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - employee
+      - editor
+      - admin
+      description: Назначенные значения защищены от удаления.
+    post:
+      operationId: createVersion
+      summary: Создание версии ПО
+      responses:
+        '201':
+          description: Создание версии ПО
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Named'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      description: Назначенные значения защищены от удаления.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NamedInput'
+  /software-versions/{id}:
+    get:
+      operationId: getVersion
+      summary: Карточка версии ПО
+      responses:
+        '200':
+          description: Карточка версии ПО
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Named'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - employee
+      - editor
+      - admin
+      description: Назначенные значения защищены от удаления.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+    put:
+      operationId: updateVersion
+      summary: Изменение версии ПО
+      responses:
+        '200':
+          description: Изменение версии ПО
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Named'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      description: Назначенные значения защищены от удаления.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NamedInput'
+    delete:
+      operationId: deleteVersion
+      summary: Удаление версии ПО
+      responses:
+        '204':
+          description: Удаление версии ПО
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      description: Назначенные значения защищены от удаления.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+  /collections:
+    get:
+      operationId: listCollection
+      summary: Список записей для выбора коллекции
+      responses:
+        '200':
+          description: Список записей для выбора коллекции
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Collection'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - employee
+      - editor
+      - admin
+      description: Создатель-редактор получает назначение. Удаляется только пустая коллекция без истории.
+    post:
+      operationId: createCollection
+      summary: Создание коллекции
+      responses:
+        '201':
+          description: Создание коллекции
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Collection'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: Создатель-редактор получает назначение. Удаляется только пустая коллекция без истории.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NamedInput'
+  /collections/{id}:
+    get:
+      operationId: getCollection
+      summary: Карточка коллекции
+      responses:
+        '200':
+          description: Карточка коллекции
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Collection'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - employee
+      - editor
+      - admin
+      description: Создатель-редактор получает назначение. Удаляется только пустая коллекция без истории.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+    put:
+      operationId: updateCollection
+      summary: Изменение коллекции
+      responses:
+        '200':
+          description: Изменение коллекции
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Collection'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: Создатель-редактор получает назначение. Удаляется только пустая коллекция без истории.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NamedInput'
+    delete:
+      operationId: deleteCollection
+      summary: Удаление коллекции
+      responses:
+        '204':
+          description: Удаление коллекции
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: Создатель-редактор получает назначение. Удаляется только пустая коллекция без истории.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+  /sources:
+    get:
+      operationId: listSource
+      summary: Список записей для выбора источника
+      responses:
+        '200':
+          description: Список записей для выбора источника
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Source'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: Коллекцию менять нельзя. Удаление только без редакций.
+      parameters:
+      - name: collection_id
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+    post:
+      operationId: createSource
+      summary: Создание источника
+      responses:
+        '201':
+          description: Создание источника
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Source'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: Коллекцию менять нельзя. Удаление только без редакций.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SourceInput'
+  /sources/{id}:
+    get:
+      operationId: getSource
+      summary: Карточка источника
+      responses:
+        '200':
+          description: Карточка источника
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Source'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: Коллекцию менять нельзя. Удаление только без редакций.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+    put:
+      operationId: updateSource
+      summary: Изменение источника
+      responses:
+        '200':
+          description: Изменение источника
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Source'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: Коллекцию менять нельзя. Удаление только без редакций.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SourceInput'
+    delete:
+      operationId: deleteSource
+      summary: Удаление источника
+      responses:
+        '204':
+          description: Удаление источника
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: Коллекцию менять нельзя. Удаление только без редакций.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+  /revisions:
+    get:
+      operationId: listRevision
+      summary: Список записей для выбора редакции
+      responses:
+        '200':
+          description: Список записей для выбора редакции
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Revision'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: Создание черновика из Base64 до 20 МиБ после декодирования. PUT меняет только метаданные черновика
+        без переноса между источниками. Удаляется несвязанный черновик.
+      parameters:
+      - name: source_id
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+    post:
+      operationId: createRevision
+      summary: Создание редакции
+      responses:
+        '201':
+          description: Создание редакции
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Revision'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: Создание черновика из Base64 до 20 МиБ после декодирования. PUT меняет только метаданные черновика
+        без переноса между источниками. Удаляется несвязанный черновик.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Draft'
+  /revisions/{id}:
+    get:
+      operationId: getRevision
+      summary: Карточка редакции
+      responses:
+        '200':
+          description: Карточка редакции
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Revision'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: Создание черновика из Base64 до 20 МиБ после декодирования. PUT меняет только метаданные черновика
+        без переноса между источниками. Удаляется несвязанный черновик.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+    put:
+      operationId: updateRevision
+      summary: Изменение редакции
+      responses:
+        '200':
+          description: Изменение редакции
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Revision'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: Создание черновика из Base64 до 20 МиБ после декодирования. PUT меняет только метаданные черновика
+        без переноса между источниками. Удаляется несвязанный черновик.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Metadata'
+    delete:
+      operationId: deleteRevision
+      summary: Удаление редакции
+      responses:
+        '204':
+          description: Удаление редакции
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: Создание черновика из Base64 до 20 МиБ после декодирования. PUT меняет только метаданные черновика
+        без переноса между источниками. Удаляется несвязанный черновик.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+  /relations:
+    get:
+      operationId: listRelation
+      summary: Список записей для выбора связи
+      responses:
+        '200':
+          description: Список записей для выбора связи
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Relation'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: Обе стороны в одной коллекции. Изменения только у исходящего черновика. PUT сохраняет концы.
+        Список включает оба направления.
+      parameters:
+      - name: revision_id
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+    post:
+      operationId: createRelation
+      summary: Создание связи
+      responses:
+        '201':
+          description: Создание связи
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Relation'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: Обе стороны в одной коллекции. Изменения только у исходящего черновика. PUT сохраняет концы.
+        Список включает оба направления.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RelationInput'
+  /relations/{id}:
+    get:
+      operationId: getRelation
+      summary: Карточка связи
+      responses:
+        '200':
+          description: Карточка связи
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Relation'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: Обе стороны в одной коллекции. Изменения только у исходящего черновика. PUT сохраняет концы.
+        Список включает оба направления.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+    put:
+      operationId: updateRelation
+      summary: Изменение связи
+      responses:
+        '200':
+          description: Изменение связи
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Relation'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: Обе стороны в одной коллекции. Изменения только у исходящего черновика. PUT сохраняет концы.
+        Список включает оба направления.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RelationInput'
+    delete:
+      operationId: deleteRelation
+      summary: Удаление связи
+      responses:
+        '204':
+          description: Удаление связи
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: Обе стороны в одной коллекции. Изменения только у исходящего черновика. PUT сохраняет концы.
+        Список включает оба направления.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+  /grants:
+    get:
+      operationId: grants
+      summary: Назначения коллекций
+      responses:
+        '200':
+          description: Назначения коллекций
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Grant'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      parameters:
+      - name: user_id
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+  /grants/{user_id}/{collection_id}:
+    put:
+      operationId: grant
+      summary: Назначить коллекцию
+      responses:
+        '204':
+          description: Назначить коллекцию
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - name: collection_id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+    delete:
+      operationId: revoke
+      summary: Снять назначение
+      responses:
+        '204':
+          description: Снять назначение
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - name: collection_id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+  /imports:
+    post:
+      operationId: batchImport
+      summary: Пакетная загрузка
+      responses:
+        '200':
+          description: Пакетная загрузка
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ImportResult'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: PDF с текстом, DOCX, MD, TXT. До 20 МиБ на файл. По одному результату на часть в исходном порядке.
+        Дубликат номера даёт ошибку элемента. Некорректный манифест отклоняет весь пакет.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Batch'
+  /revisions/{id}/states:
+    post:
+      operationId: transition
+      summary: Публикация, архивирование или отмена
+      responses:
+        '200':
+          description: Публикация, архивирование или отмена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Revision'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      description: draft → published → archived либо cancelled. Архив допускает отмену. Время следующего события
+        строго возрастает.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Transition'
+  /revisions/{id}/text:
+    get:
+      operationId: document
+      summary: Текст с разметкой мест и историей
+      responses:
+        '200':
+          description: Текст с разметкой мест и историей
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - employee
+      - editor
+      - admin
+      description: Сотруднику нужен собственный query_id с выданной опорой и действующее право чтения.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - name: query_id
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/Id'
+  /revisions/{id}/original:
+    get:
+      operationId: original
+      summary: Скачать оригинал
+      responses:
+        '200':
+          description: Скачать оригинал
+          content:
+            application/octet-stream:
+              schema:
+                $ref: '#/components/schemas/Binary'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - employee
+      - editor
+      - admin
+      description: Те же проверки, что для текста. Content-Disposition attachment с именем оригинала.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - name: query_id
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/Id'
+  /chunks/{id}:
+    get:
+      operationId: fragment
+      summary: Открыть фрагмент
+      responses:
+        '200':
+          description: Открыть фрагмент
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Chunk'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - employee
+      - editor
+      - admin
+      description: Сотруднику нужен собственный query_id с этим фрагментом и действующий допуск.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - name: query_id
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/Id'
+  /profiles:
+    get:
+      operationId: profiles
+      summary: Профили индексации
+      responses:
+        '200':
+          description: Профили индексации
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Profile'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+    post:
+      operationId: createProfile
+      summary: Сохранить новый профиль
+      responses:
+        '201':
+          description: Сохранить новый профиль
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfileInput'
+  /collections/{id}/settings:
+    put:
+      operationId: settings
+      summary: Назначить профиль и генератор
+      responses:
+        '200':
+          description: Назначить профиль и генератор
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Collection'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      description: Проверить обе модели до записи. Генератор меняется сразу. Новый профиль вступает в силу после
+        успешного построения.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Settings'
+  /collections/{id}/builds:
+    post:
+      operationId: reindex
+      summary: Запустить построение
+      responses:
+        '202':
+          description: Запустить построение
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Build'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+    get:
+      operationId: builds
+      summary: История построений
+      responses:
+        '200':
+          description: История построений
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Build'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+  /builds/{id}:
+    get:
+      operationId: build
+      summary: Ход построения
+      responses:
+        '200':
+          description: Ход построения
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Build'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - editor
+      - admin
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+  /queries:
+    post:
+      operationId: ask
+      summary: Поиск и проверенный ответ
+      responses:
+        '200':
+          description: Поиск и проверенный ответ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - employee
+      - editor
+      - admin
+      description: После регистрации все три исхода возвращаются с HTTP 200. Ошибка до регистрации даёт 4xx или
+        503. В hits только допущенные интервалы.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Ask'
+  /queries/{id}:
+    get:
+      operationId: query
+      summary: Сохранённый результат
+      responses:
+        '200':
+          description: Сохранённый результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - employee
+      - editor
+      - admin
+      description: Только собственный запрос. При утрате доступа к материалу вернуть 403.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+  /queries/{id}/feedback:
+    put:
+      operationId: feedback
+      summary: Записать или заменить собственную оценку
+      responses:
+        '200':
+          description: Записать или заменить собственную оценку
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Feedback'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - employee
+      - editor
+      - admin
+      description: Отрицательная оценка требует reason. Для технической ошибки вернуть 409.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Feedback'
+  /reports/gaps:
+    get:
+      operationId: gaps
+      summary: Пробелы
+      responses:
+        '200':
+          description: Пробелы
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Gap'
+            text/csv:
+              schema:
+                $ref: '#/components/schemas/Binary'
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                $ref: '#/components/schemas/Binary'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      description: По умолчанию json. Выгрузка по тем же условиям. Для периода начало включено, конец исключён,
+        время Перми.
+      parameters:
+      - name: start
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/Date'
+      - name: end
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/Date'
+      - name: department_id
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - name: format
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/Format'
+  /reports/requests:
+    get:
+      operationId: requests
+      summary: Повторы и неудачи
+      responses:
+        '200':
+          description: Повторы и неудачи
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Frequency'
+            text/csv:
+              schema:
+                $ref: '#/components/schemas/Binary'
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                $ref: '#/components/schemas/Binary'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      description: По умолчанию json. Выгрузка по тем же условиям. Для периода начало включено, конец исключён,
+        время Перми.
+      parameters:
+      - name: start
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/Date'
+      - name: end
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/Date'
+      - name: department_id
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - name: format
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/Format'
+  /reports/validity:
+    get:
+      operationId: validity
+      summary: Действие редакций
+      responses:
+        '200':
+          description: Действие редакций
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Current'
+            text/csv:
+              schema:
+                $ref: '#/components/schemas/Binary'
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                $ref: '#/components/schemas/Binary'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      description: По умолчанию json. Выгрузка по тем же условиям. Для периода начало включено, конец исключён,
+        время Перми.
+      parameters:
+      - name: collection_id
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - name: as_of
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/Date'
+      - name: format
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/Format'
+  /runs:
+    post:
+      operationId: saveRun
+      summary: Сохранить конфигурацию и наблюдения
+      responses:
+        '201':
+          description: Сохранить конфигурацию и наблюдения
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunInfo'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RunInput'
+    get:
+      operationId: runs
+      summary: Список прогонов
+      responses:
+        '200':
+          description: Список прогонов
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RunInfo'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+  /runs/{id}:
+    get:
+      operationId: run
+      summary: Восстановить файлы прогона
+      responses:
+        '200':
+          description: Восстановить файлы прогона
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+      x-roles:
+      - admin
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+components:
+  securitySchemes:
+    SessionToken:
+      type: http
+      scheme: bearer
+  schemas:
+    Id:
+      type: integer
+      minimum: 1
+      maximum: 9007199254740991
+    Pos:
+      type: integer
+      minimum: 0
+      maximum: 2147483647
+    Count:
+      type: integer
+      minimum: 1
+      maximum: 2147483647
+    Tokens:
+      type: integer
+      minimum: 1
+      maximum: 8192
+    Percent:
+      type: integer
+      minimum: 0
+      maximum: 100
+    Date:
+      type: string
+      format: date
+    Time:
+      type: string
+      format: date-time
+    Binary:
+      type: string
+      format: binary
+    Bool:
+      type: boolean
+    Score:
+      type: number
+    Text:
+      type: string
+      minLength: 1
+    File64:
+      type: string
+      contentEncoding: base64
+      minLength: 4
+    Name:
+      type: string
+      minLength: 1
+      maxLength: 150
+      pattern: ^\S(?:[\s\S]*\S)?$
+    Question:
+      type: string
+      minLength: 1
+      maxLength: 2000
+      pattern: ^\S(?:[\s\S]*\S)?$
+    ModelName:
+      type: string
+      minLength: 1
+      maxLength: 256
+      pattern: ^\S(?:[\s\S]*\S)?$
+    Number:
+      type: string
+      minLength: 1
+      maxLength: 32
+      pattern: ^\S(?:[\s\S]*\S)?$
+    Filename:
+      type: string
+      minLength: 1
+      maxLength: 255
+      pattern: ^\S(?:[\s\S]*\S)?$
+    Email:
+      type: string
+      minLength: 3
+      maxLength: 254
+      format: email
+      pattern: ^[A-Za-z0-9_+%-]+(\.[A-Za-z0-9_+%-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$
+    Password:
+      type: string
+      minLength: 12
+      maxLength: 128
+      format: password
+      writeOnly: true
+    Role:
+      type: string
+      enum:
+      - employee
+      - editor
+      - admin
+    Strategy:
+      type: string
+      enum:
+      - fixed_size
+      - recursive_sentence
+      - heading_aware
+      - parent_child
+    Kind:
+      type: string
+      enum:
+      - supplements
+      - restricts
+      - supersedes
+    State:
+      type: string
+      enum:
+      - draft
+      - published
+      - archived
+      - cancelled
+    ModelKind:
+      type: string
+      enum:
+      - embedding
+      - generation
+      - reranker
+    BuildState:
+      type: string
+      enum:
+      - queued
+      - running
+      - active
+      - retired
+      - failed
+    Mode:
+      type: string
+      enum:
+      - bm25
+      - dense
+      - hybrid
+      - hybrid_rerank
+    Issue:
+      type: string
+      enum:
+      - incomplete
+      - incorrect
+      - outdated
+      - citation
+      - other
+    Refusal:
+      type: string
+      enum:
+      - insufficient
+      - conflict
+      - invalid_citation
+      - context_limit
+      - blocked
+    Failure:
+      type: string
+      enum:
+      - model_unavailable
+      - index_unavailable
+      - timeout
+      - internal
+    Stage:
+      type: string
+      enum:
+      - bm25
+      - dense
+      - rrf
+      - rerank
+      - top
+      - related
+      - context
+    Validity:
+      type: string
+      enum:
+      - draft
+      - future
+      - active
+      - expired
+      - cancelled
+      - archived
+    Format:
+      type: string
+      enum:
+      - json
+      - xlsx
+      - csv
+    Layer:
+      type: string
+      enum:
+      - single
+      - parent
+      - child
+    Place:
+      type: string
+      enum:
+      - page
+      - paragraph
+    Error:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          $ref: '#/components/schemas/Text'
+        message:
+          $ref: '#/components/schemas/Text'
+        field:
+          $ref: '#/components/schemas/Text'
+        filename:
+          $ref: '#/components/schemas/Filename'
+        query_id:
+          $ref: '#/components/schemas/Id'
+      required:
+      - code
+      - message
+    Credentials:
+      type: object
+      additionalProperties: false
+      properties:
+        email:
+          $ref: '#/components/schemas/Email'
+        password:
+          $ref: '#/components/schemas/Password'
+      required:
+      - email
+      - password
+    UserCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        email:
+          $ref: '#/components/schemas/Email'
+        role:
+          $ref: '#/components/schemas/Role'
+        department_id:
+          $ref: '#/components/schemas/Id'
+        enabled:
+          $ref: '#/components/schemas/Bool'
+        password:
+          $ref: '#/components/schemas/Password'
+      required:
+      - email
+      - role
+      - department_id
+      - enabled
+      - password
+    UserEdit:
+      type: object
+      additionalProperties: false
+      properties:
+        email:
+          $ref: '#/components/schemas/Email'
+        role:
+          $ref: '#/components/schemas/Role'
+        department_id:
+          $ref: '#/components/schemas/Id'
+        enabled:
+          $ref: '#/components/schemas/Bool'
+        password:
+          $ref: '#/components/schemas/Password'
+      required:
+      - email
+      - role
+      - department_id
+      - enabled
+    User:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        email:
+          $ref: '#/components/schemas/Email'
+        role:
+          $ref: '#/components/schemas/Role'
+        department_id:
+          $ref: '#/components/schemas/Id'
+        enabled:
+          $ref: '#/components/schemas/Bool'
+      required:
+      - id
+      - email
+      - role
+      - department_id
+      - enabled
+    Session:
+      type: object
+      additionalProperties: false
+      properties:
+        access_token:
+          $ref: '#/components/schemas/Text'
+        token_type:
+          $ref: '#/components/schemas/Bearer'
+        expires_at:
+          $ref: '#/components/schemas/Time'
+        user:
+          $ref: '#/components/schemas/User'
+      required:
+      - access_token
+      - token_type
+      - expires_at
+      - user
+    Bearer:
+      type: string
+      enum:
+      - Bearer
+    NamedInput:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          $ref: '#/components/schemas/Name'
+      required:
+      - name
+    Named:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        name:
+          $ref: '#/components/schemas/Name'
+      required:
+      - id
+      - name
+    Collection:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        name:
+          $ref: '#/components/schemas/Name'
+        profile_id:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+        generator_id:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+        active_build_id:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+      required:
+      - id
+      - name
+      - profile_id
+      - generator_id
+      - active_build_id
+    SourceInput:
+      type: object
+      additionalProperties: false
+      properties:
+        collection_id:
+          $ref: '#/components/schemas/Id'
+        name:
+          $ref: '#/components/schemas/Name'
+      required:
+      - collection_id
+      - name
+    Source:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        collection_id:
+          $ref: '#/components/schemas/Id'
+        name:
+          $ref: '#/components/schemas/Name'
+      required:
+      - id
+      - collection_id
+      - name
+    Grant:
+      type: object
+      additionalProperties: false
+      properties:
+        user_id:
+          $ref: '#/components/schemas/Id'
+        collection_id:
+          $ref: '#/components/schemas/Id'
+      required:
+      - user_id
+      - collection_id
+    Scope:
+      type: object
+      additionalProperties: false
+      properties:
+        department_id:
+          $ref: '#/components/schemas/Id'
+        version_id:
+          $ref: '#/components/schemas/Id'
+      required:
+      - department_id
+      - version_id
+    Scopes:
+      type: array
+      items:
+        $ref: '#/components/schemas/Scope'
+      uniqueItems: true
+    Metadata:
+      type: object
+      additionalProperties: false
+      properties:
+        source_id:
+          $ref: '#/components/schemas/Id'
+        number:
+          $ref: '#/components/schemas/Number'
+        valid_from:
+          $ref: '#/components/schemas/Date'
+        valid_to:
+          anyOf:
+          - $ref: '#/components/schemas/Date'
+          - type: 'null'
+        scopes:
+          $ref: '#/components/schemas/Scopes'
+      required:
+      - source_id
+      - number
+      - valid_from
+      - valid_to
+      - scopes
+    Draft:
+      type: object
+      additionalProperties: false
+      properties:
+        source_id:
+          $ref: '#/components/schemas/Id'
+        number:
+          $ref: '#/components/schemas/Number'
+        valid_from:
+          $ref: '#/components/schemas/Date'
+        valid_to:
+          anyOf:
+          - $ref: '#/components/schemas/Date'
+          - type: 'null'
+        scopes:
+          $ref: '#/components/schemas/Scopes'
+        filename:
+          $ref: '#/components/schemas/Filename'
+        original:
+          $ref: '#/components/schemas/File64'
+      required:
+      - source_id
+      - number
+      - valid_from
+      - valid_to
+      - scopes
+      - filename
+      - original
+    Revision:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        source_id:
+          $ref: '#/components/schemas/Id'
+        number:
+          $ref: '#/components/schemas/Number'
+        valid_from:
+          $ref: '#/components/schemas/Date'
+        valid_to:
+          anyOf:
+          - $ref: '#/components/schemas/Date'
+          - type: 'null'
+        scopes:
+          $ref: '#/components/schemas/Scopes'
+        filename:
+          $ref: '#/components/schemas/Filename'
+        status:
+          $ref: '#/components/schemas/State'
+      required:
+      - id
+      - source_id
+      - number
+      - valid_from
+      - valid_to
+      - scopes
+      - filename
+      - status
+    Transition:
+      type: object
+      additionalProperties: false
+      properties:
+        status:
+          $ref: '#/components/schemas/State'
+        effective_at:
+          $ref: '#/components/schemas/Time'
+      required:
+      - status
+      - effective_at
+    Location:
+      type: object
+      additionalProperties: false
+      properties:
+        ordinal:
+          $ref: '#/components/schemas/Count'
+        kind:
+          $ref: '#/components/schemas/Place'
+        start_pos:
+          $ref: '#/components/schemas/Pos'
+        end_pos:
+          $ref: '#/components/schemas/Pos'
+      required:
+      - ordinal
+      - kind
+      - start_pos
+      - end_pos
+    Document:
+      type: object
+      additionalProperties: false
+      properties:
+        revision:
+          $ref: '#/components/schemas/Revision'
+        body:
+          $ref: '#/components/schemas/Text'
+        locations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Location'
+        history:
+          type: array
+          items:
+            $ref: '#/components/schemas/Transition'
+      required:
+      - revision
+      - body
+      - locations
+      - history
+    RelationInput:
+      type: object
+      additionalProperties: false
+      properties:
+        from_id:
+          $ref: '#/components/schemas/Id'
+        to_id:
+          $ref: '#/components/schemas/Id'
+        kind:
+          $ref: '#/components/schemas/Kind'
+      required:
+      - from_id
+      - to_id
+      - kind
+    Relation:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        from_id:
+          $ref: '#/components/schemas/Id'
+        to_id:
+          $ref: '#/components/schemas/Id'
+        kind:
+          $ref: '#/components/schemas/Kind'
+      required:
+      - id
+      - from_id
+      - to_id
+      - kind
+    Batch:
+      type: object
+      additionalProperties: false
+      properties:
+        files:
+          $ref: '#/components/schemas/Files'
+        manifest:
+          $ref: '#/components/schemas/Manifest'
+      required:
+      - files
+      - manifest
+    Files:
+      type: array
+      items:
+        $ref: '#/components/schemas/Binary'
+      minItems: 1
+      maxItems: 20
+    Manifest:
+      type: string
+      contentMediaType: application/json
+      contentSchema:
+        type: array
+        items:
+          $ref: '#/components/schemas/Metadata'
+        minItems: 1
+        maxItems: 20
+      description: JSON-массив Metadata в порядке частей files. Число элементов совпадает с числом файлов.
+    Imported:
+      type: object
+      additionalProperties: false
+      properties:
+        filename:
+          $ref: '#/components/schemas/Filename'
+        revision:
+          $ref: '#/components/schemas/Revision'
+      required:
+      - filename
+      - revision
+    Rejected:
+      type: object
+      additionalProperties: false
+      properties:
+        filename:
+          $ref: '#/components/schemas/Text'
+        error:
+          $ref: '#/components/schemas/Error'
+      required:
+      - filename
+      - error
+    ImportResult:
+      oneOf:
+      - $ref: '#/components/schemas/Imported'
+      - $ref: '#/components/schemas/Rejected'
+    ProfileInput:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          $ref: '#/components/schemas/Name'
+        strategy:
+          $ref: '#/components/schemas/Strategy'
+        window_size:
+          $ref: '#/components/schemas/Tokens'
+        overlap:
+          $ref: '#/components/schemas/Pos'
+        parent_size:
+          $ref: '#/components/schemas/Tokens'
+        embedding_model_id:
+          $ref: '#/components/schemas/Id'
+        tokenizer:
+          $ref: '#/components/schemas/ModelName'
+      description: overlap < window_size ≤ parent_size. Параметры в токенах. Только доступная проверенная модель
+        embedding.
+      required:
+      - name
+      - strategy
+      - window_size
+      - overlap
+      - parent_size
+      - embedding_model_id
+      - tokenizer
+    Profile:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        name:
+          $ref: '#/components/schemas/Name'
+        strategy:
+          $ref: '#/components/schemas/Strategy'
+        window_size:
+          $ref: '#/components/schemas/Tokens'
+        overlap:
+          $ref: '#/components/schemas/Pos'
+        parent_size:
+          $ref: '#/components/schemas/Tokens'
+        embedding_model_id:
+          $ref: '#/components/schemas/Id'
+        tokenizer:
+          $ref: '#/components/schemas/ModelName'
+      required:
+      - id
+      - name
+      - strategy
+      - window_size
+      - overlap
+      - parent_size
+      - embedding_model_id
+      - tokenizer
+    Settings:
+      type: object
+      additionalProperties: false
+      properties:
+        profile_id:
+          $ref: '#/components/schemas/Id'
+        generator_id:
+          $ref: '#/components/schemas/Id'
+      required:
+      - profile_id
+      - generator_id
+    Build:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        collection_id:
+          $ref: '#/components/schemas/Id'
+        profile_id:
+          $ref: '#/components/schemas/Id'
+        started_at:
+          $ref: '#/components/schemas/Time'
+        finished_at:
+          anyOf:
+          - $ref: '#/components/schemas/Time'
+          - type: 'null'
+        status:
+          $ref: '#/components/schemas/BuildState'
+        progress:
+          $ref: '#/components/schemas/Percent'
+        error:
+          anyOf:
+          - $ref: '#/components/schemas/Text'
+          - type: 'null'
+      required:
+      - id
+      - collection_id
+      - profile_id
+      - started_at
+      - finished_at
+      - status
+      - progress
+      - error
+    Health:
+      type: object
+      additionalProperties: false
+      properties:
+        database:
+          $ref: '#/components/schemas/Bool'
+        lm_studio:
+          $ref: '#/components/schemas/Bool'
+      required:
+      - database
+      - lm_studio
+    Model:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        name:
+          $ref: '#/components/schemas/ModelName'
+        kind:
+          $ref: '#/components/schemas/ModelKind'
+        dimensions:
+          anyOf:
+          - $ref: '#/components/schemas/Count'
+          - type: 'null'
+        available:
+          $ref: '#/components/schemas/Bool'
+      required:
+      - id
+      - name
+      - kind
+      - dimensions
+      - available
+    Context:
+      type: object
+      additionalProperties: false
+      properties:
+        collection_id:
+          $ref: '#/components/schemas/Id'
+        department_id:
+          $ref: '#/components/schemas/Id'
+        version_id:
+          $ref: '#/components/schemas/Id'
+        as_of:
+          $ref: '#/components/schemas/Date'
+      required:
+      - collection_id
+      - department_id
+      - version_id
+      - as_of
+    Initial:
+      type: object
+      additionalProperties: false
+      properties:
+        question:
+          $ref: '#/components/schemas/Question'
+        context:
+          $ref: '#/components/schemas/Context'
+        mode:
+          $ref: '#/components/schemas/Mode'
+      required:
+      - question
+      - context
+      - mode
+    Followup:
+      type: object
+      additionalProperties: false
+      properties:
+        question:
+          $ref: '#/components/schemas/Question'
+        previous_id:
+          $ref: '#/components/schemas/Id'
+        context:
+          $ref: '#/components/schemas/Context'
+        mode:
+          $ref: '#/components/schemas/Mode'
+      required:
+      - question
+      - previous_id
+    Ask:
+      oneOf:
+      - $ref: '#/components/schemas/Initial'
+      - $ref: '#/components/schemas/Followup'
+      description: Уточнение наследует контекст и режим. Переданный контекст заменяет все четыре поля. Повторно
+        проверяются права и основания.
+    Chunk:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        revision_id:
+          $ref: '#/components/schemas/Id'
+        build_id:
+          $ref: '#/components/schemas/Id'
+        layer:
+          $ref: '#/components/schemas/Layer'
+        parent_chunk_id:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+        heading:
+          anyOf:
+          - $ref: '#/components/schemas/Text'
+          - type: 'null'
+        start_pos:
+          $ref: '#/components/schemas/Pos'
+        end_pos:
+          $ref: '#/components/schemas/Pos'
+        content:
+          $ref: '#/components/schemas/Text'
+      required:
+      - id
+      - revision_id
+      - build_id
+      - layer
+      - parent_chunk_id
+      - heading
+      - start_pos
+      - end_pos
+      - content
+    Hit:
+      type: object
+      additionalProperties: false
+      properties:
+        stage:
+          $ref: '#/components/schemas/Stage'
+        rank:
+          $ref: '#/components/schemas/Count'
+        chunk:
+          $ref: '#/components/schemas/Chunk'
+        score:
+          anyOf:
+          - $ref: '#/components/schemas/Score'
+          - type: 'null'
+      required:
+      - stage
+      - rank
+      - chunk
+      - score
+    Citation:
+      type: object
+      additionalProperties: false
+      properties:
+        claim_start:
+          $ref: '#/components/schemas/Pos'
+        claim_end:
+          $ref: '#/components/schemas/Pos'
+        claim:
+          $ref: '#/components/schemas/Text'
+        revision:
+          $ref: '#/components/schemas/Revision'
+        chunk:
+          $ref: '#/components/schemas/Chunk'
+        start_pos:
+          $ref: '#/components/schemas/Pos'
+        end_pos:
+          $ref: '#/components/schemas/Pos'
+        quote:
+          $ref: '#/components/schemas/Text'
+        locations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Location'
+      required:
+      - claim_start
+      - claim_end
+      - claim
+      - revision
+      - chunk
+      - start_pos
+      - end_pos
+      - quote
+      - locations
+    Timing:
+      type: object
+      additionalProperties: false
+      properties:
+        search_ms:
+          $ref: '#/components/schemas/Pos'
+        generation_ms:
+          $ref: '#/components/schemas/Pos'
+        verification_ms:
+          $ref: '#/components/schemas/Pos'
+        total_ms:
+          $ref: '#/components/schemas/Pos'
+      required:
+      - search_ms
+      - generation_ms
+      - verification_ms
+      - total_ms
+    Citations:
+      type: array
+      items:
+        $ref: '#/components/schemas/Citation'
+      minItems: 1
+    AnswerTag:
+      type: string
+      const: answered
+    Answer:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        asked_at:
+          $ref: '#/components/schemas/Time'
+        question:
+          $ref: '#/components/schemas/Question'
+        previous_id:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+        context:
+          $ref: '#/components/schemas/Context'
+        mode:
+          $ref: '#/components/schemas/Mode'
+        build_id:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+        generator_id:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+        hits:
+          type: array
+          items:
+            $ref: '#/components/schemas/Hit'
+        related:
+          type: array
+          items:
+            $ref: '#/components/schemas/Relation'
+        related_revisions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Revision'
+        timing:
+          $ref: '#/components/schemas/Timing'
+        outcome:
+          $ref: '#/components/schemas/AnswerTag'
+        answer:
+          $ref: '#/components/schemas/Text'
+        citations:
+          $ref: '#/components/schemas/Citations'
+      required:
+      - id
+      - asked_at
+      - question
+      - previous_id
+      - context
+      - mode
+      - build_id
+      - generator_id
+      - hits
+      - related
+      - related_revisions
+      - timing
+      - outcome
+      - answer
+      - citations
+    RefusedTag:
+      type: string
+      const: refused
+    Refused:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        asked_at:
+          $ref: '#/components/schemas/Time'
+        question:
+          $ref: '#/components/schemas/Question'
+        previous_id:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+        context:
+          $ref: '#/components/schemas/Context'
+        mode:
+          $ref: '#/components/schemas/Mode'
+        build_id:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+        generator_id:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+        hits:
+          type: array
+          items:
+            $ref: '#/components/schemas/Hit'
+        related:
+          type: array
+          items:
+            $ref: '#/components/schemas/Relation'
+        related_revisions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Revision'
+        timing:
+          $ref: '#/components/schemas/Timing'
+        outcome:
+          $ref: '#/components/schemas/RefusedTag'
+        reason:
+          $ref: '#/components/schemas/Refusal'
+      required:
+      - id
+      - asked_at
+      - question
+      - previous_id
+      - context
+      - mode
+      - build_id
+      - generator_id
+      - hits
+      - related
+      - related_revisions
+      - timing
+      - outcome
+      - reason
+    FailedTag:
+      type: string
+      const: error
+    Failed:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        asked_at:
+          $ref: '#/components/schemas/Time'
+        question:
+          $ref: '#/components/schemas/Question'
+        previous_id:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+        context:
+          $ref: '#/components/schemas/Context'
+        mode:
+          $ref: '#/components/schemas/Mode'
+        build_id:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+        generator_id:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+        hits:
+          type: array
+          items:
+            $ref: '#/components/schemas/Hit'
+        related:
+          type: array
+          items:
+            $ref: '#/components/schemas/Relation'
+        related_revisions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Revision'
+        timing:
+          $ref: '#/components/schemas/Timing'
+        outcome:
+          $ref: '#/components/schemas/FailedTag'
+        reason:
+          $ref: '#/components/schemas/Failure'
+      required:
+      - id
+      - asked_at
+      - question
+      - previous_id
+      - context
+      - mode
+      - build_id
+      - generator_id
+      - hits
+      - related
+      - related_revisions
+      - timing
+      - outcome
+      - reason
+    Result:
+      oneOf:
+      - $ref: '#/components/schemas/Answer'
+      - $ref: '#/components/schemas/Refused'
+      - $ref: '#/components/schemas/Failed'
+    Feedback:
+      type: object
+      additionalProperties: false
+      properties:
+        positive:
+          $ref: '#/components/schemas/Bool'
+        reason:
+          $ref: '#/components/schemas/Issue'
+        comment:
+          $ref: '#/components/schemas/Question'
+      required:
+      - positive
+      if:
+        properties:
+          positive:
+            const: false
+      then:
+        required:
+        - reason
+    Gap:
+      type: object
+      additionalProperties: false
+      properties:
+        query_id:
+          $ref: '#/components/schemas/Id'
+        asked_at:
+          $ref: '#/components/schemas/Time'
+        context:
+          $ref: '#/components/schemas/Context'
+        question:
+          $ref: '#/components/schemas/Question'
+        insufficient:
+          $ref: '#/components/schemas/Bool'
+        incomplete:
+          $ref: '#/components/schemas/Bool'
+        comment:
+          anyOf:
+          - $ref: '#/components/schemas/Question'
+          - type: 'null'
+      required:
+      - query_id
+      - asked_at
+      - context
+      - question
+      - insufficient
+      - incomplete
+      - comment
+    Frequency:
+      type: object
+      additionalProperties: false
+      properties:
+        context:
+          $ref: '#/components/schemas/Context'
+        normalized_question:
+          $ref: '#/components/schemas/Question'
+        frequency:
+          $ref: '#/components/schemas/Count'
+        repeats:
+          $ref: '#/components/schemas/Pos'
+        refusals:
+          $ref: '#/components/schemas/Pos'
+        errors:
+          $ref: '#/components/schemas/Pos'
+        refusal_reasons:
+          type: array
+          items:
+            $ref: '#/components/schemas/Refusal'
+        error_reasons:
+          type: array
+          items:
+            $ref: '#/components/schemas/Failure'
+      required:
+      - context
+      - normalized_question
+      - frequency
+      - repeats
+      - refusals
+      - errors
+      - refusal_reasons
+      - error_reasons
+    Current:
+      type: object
+      additionalProperties: false
+      properties:
+        revision_id:
+          $ref: '#/components/schemas/Id'
+        source:
+          $ref: '#/components/schemas/Name'
+        number:
+          $ref: '#/components/schemas/Number'
+        department_id:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+        version_id:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+        state:
+          $ref: '#/components/schemas/Validity'
+        superseded_by:
+          type: array
+          items:
+            $ref: '#/components/schemas/Id'
+      required:
+      - revision_id
+      - source
+      - number
+      - department_id
+      - version_id
+      - state
+      - superseded_by
+      dependentRequired:
+        department_id:
+        - version_id
+      allOf:
+      - if:
+          properties:
+            department_id:
+              type: 'null'
+        then:
+          properties:
+            version_id:
+              type: 'null'
+            state:
+              const: draft
+        else:
+          properties:
+            version_id:
+              $ref: '#/components/schemas/Id'
+    RunInput:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          $ref: '#/components/schemas/Name'
+        started_at:
+          $ref: '#/components/schemas/Time'
+        manifest:
+          $ref: '#/components/schemas/File64'
+        results:
+          $ref: '#/components/schemas/File64'
+      description: Два файла UTF-8 в Base64. Состав manifest.json и results.jsonl задан в system-architecture.md.
+        Только синтетическая серия.
+      required:
+      - name
+      - started_at
+      - manifest
+      - results
+    Run:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        name:
+          $ref: '#/components/schemas/Name'
+        started_at:
+          $ref: '#/components/schemas/Time'
+        manifest:
+          $ref: '#/components/schemas/File64'
+        results:
+          $ref: '#/components/schemas/File64'
+      required:
+      - id
+      - name
+      - started_at
+      - manifest
+      - results
+    RunInfo:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        name:
+          $ref: '#/components/schemas/Name'
+        started_at:
+          $ref: '#/components/schemas/Time'
+      required:
+      - id
+      - name
+      - started_at
+  responses:
+    E400:
+      description: Неверная структура
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E401:
+      description: Нужен вход
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E403:
+      description: Доступ запрещён
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E404:
+      description: Запись отсутствует
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E409:
+      description: Конфликт данных или состояния
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E413:
+      description: Превышен размер
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E415:
+      description: Недопустимый формат
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E422:
+      description: Ошибка поля
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E503:
+      description: Служба недоступна
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'

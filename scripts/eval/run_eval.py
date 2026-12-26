@@ -266,7 +266,7 @@ def run_experiment(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description="DocuCite RAG 4-axis experiment runner")
+    p = argparse.ArgumentParser(description="DocuCite 4-axis experiment runner")
     p.add_argument("--api-url", default="http://localhost:8000/api/v1")
     p.add_argument("--email", default="admin@docucite.local")
     p.add_argument("--password", default="AdminPass2026!")

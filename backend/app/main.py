@@ -40,7 +40,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(
-        title="DocuCite RAG",
+        title="DocuCite",
         version="1.0.0",
         lifespan=lifespan,
     )

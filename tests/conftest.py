@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Общие фикстуры pytest для чёрного ящика REST API DocuCite RAG (openapi.yaml)."""
+"""Общие фикстуры pytest для чёрного ящика REST API DocuCite (openapi.yaml)."""
 
 from pathlib import Path
 import base64

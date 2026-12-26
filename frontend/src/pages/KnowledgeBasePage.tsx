@@ -239,7 +239,7 @@ export function KnowledgeBasePage() {
 
           {subTab === 'registry' && (
             <div className="stack-lg">
-              <div style={{ display: 'grid', gridTemplateColumns: '320px minmax(0, 1fr)', gap: 16 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '320px minmax(0, 1fr)', gap: 16, alignItems: 'start' }}>
                 {/* Sources column */}
                 <section className="panel stack-sm" style={{ padding: 14, alignSelf: 'start' }}>
                   <h2 className="panel-title">Текстовые источники</h2>
@@ -337,7 +337,8 @@ export function KnowledgeBasePage() {
                   )}
                 </section>
 
-                {/* Revisions column */}
+                {/* Revisions & Relations column */}
+                <div className="stack-md">
                 <section className="panel">
                   <div className="panel-header">
                     <div>
@@ -502,15 +503,16 @@ export function KnowledgeBasePage() {
                     )}
                   </div>
                 </section>
-              </div>
 
-              {selectedRevision && (
-                <RelationsPanel
-                  revision={selectedRevision}
-                  allRevisions={allCollectionRevisions}
-                  sources={sources}
-                />
-              )}
+                {selectedRevision && (
+                  <RelationsPanel
+                    revision={selectedRevision}
+                    allRevisions={allCollectionRevisions}
+                    sources={sources}
+                  />
+                )}
+                </div>
+              </div>
             </div>
           )}
 

@@ -145,7 +145,7 @@ def load_corpus(api_url: str = API_URL, reindex: bool = True) -> dict:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="Load 36-doc corpus into DocuCite RAG API")
+    ap = argparse.ArgumentParser(description="Load 36-doc corpus into DocuCite API")
     ap.add_argument("--api-url", default=API_URL)
     ap.add_argument("--no-reindex", action="store_true")
     args = ap.parse_args()

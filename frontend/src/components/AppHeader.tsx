@@ -22,7 +22,7 @@ export function AppHeader({ activeTab, onSelectTab }: AppHeaderProps) {
       <div className="topbar-left">
         <div className="brand">
           <FileSearch size={24} strokeWidth={1.8} aria-hidden="true" />
-          <span>DocuCite RAG</span>
+          <span>DocuCite</span>
         </div>
 
         <nav className="nav-tabs" aria-label="Разделы системы">

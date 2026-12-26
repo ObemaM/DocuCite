@@ -65,7 +65,7 @@ export function LoginPage() {
         >
           <div className="brand" style={{ fontSize: 14 }}>
             <FileSearch size={24} strokeWidth={1.8} aria-hidden="true" />
-            <span>DocuCite RAG / Вход</span>
+            <span>DocuCite / Вход</span>
           </div>
           <div className="row" style={{ gap: 6, fontSize: 12, color: 'var(--text-muted)' }}>
             <span

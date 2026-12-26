@@ -1,4 +1,4 @@
-// Strictly matches work/architecture/openapi.yaml (DocuCite RAG v1.0.0)
+// Strictly matches work/architecture/openapi.yaml (DocuCite v1.0.0)
 
 export type Role = 'employee' | 'editor' | 'admin';
 export type Strategy = 'fixed_size' | 'recursive_sentence' | 'heading_aware' | 'parent_child';

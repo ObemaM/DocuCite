@@ -12,7 +12,7 @@ def main() -> None:
     if sys.platform == "win32":
         asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
-    parser = argparse.ArgumentParser(description="Run DocuCite RAG FastAPI server")
+    parser = argparse.ArgumentParser(description="Run DocuCite FastAPI server")
     parser.add_argument("--host", default=os.environ.get("BACKEND_HOST", "127.0.0.1"))
     parser.add_argument("--port", type=int, default=int(os.environ.get("BACKEND_PORT", "8000")))
     parser.add_argument("--reload", action="store_true")

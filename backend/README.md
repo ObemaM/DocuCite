@@ -1,4 +1,4 @@
-# DocuCite RAG — Backend (FastAPI + PostgreSQL/pgvector + LM Studio)
+# DocuCite — Backend (FastAPI + PostgreSQL/pgvector + LM Studio)
 
 Серверная реализация информационной системы поиска по версионированным документам и формирования ответов с проверяемыми цитатами. Полностью реализует замороженный контракт `openapi.yaml` (63 операции, префикс `/api/v1`) и реляционную схему `backend/app/db/schema.sql` (22 таблицы, `pgvector` + `tsvector`).
 
